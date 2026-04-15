@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Vercel Clone</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      width: 320px;
+      margin: auto;
+      margin-top: 30px;
+    }
+
+    input, button {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: #334155;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    a {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🚀 رفع موقعك</h1>
+<p>ارفع ملف ZIP فيه index.html</p>
+
+<div class="box">
+  <input type="file" id="file">
+  <button onclick="upload()">رفع الموقع</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+async function upload() {
+  const file = document.getElementById("file").files[0];
+  if (!file) return alert("اختار ملف ZIP");
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const res = await fetch("/deploy", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+
+  document.getElementById("result").innerHTML = `
+    ✅ تم الرفع بنجاح <br><br>
+    🔗 الرابط: <br>
+    <a href="${data.url}" target="_blank">${data.url}</a>
+  `;
+}
+</script>
+
+</body>
+</html>
